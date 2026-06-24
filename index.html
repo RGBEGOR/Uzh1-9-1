@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Политическая обстановка в Дашти Кипчаке и Мавераннахре</title>
+  <link rel="shortcut icon" href="img/ico.png" type="images/png">
+  <style>
+    :root{
+      --bg:#0f1b2b;
+      --card:#13243a;
+      --text:#eaf0f8;
+      --muted:#b7c3d6;
+      --gold:#d4af37;
+      --shadow:0 8px 22px rgba(0,0,0,.35);
+      --line: rgba(212,175,55,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin:0; padding:0;
+      background:url('./img/BG.png') no-repeat center/cover fixed;
+      background-color:var(--bg);
+      color:var(--text);
+    }
+    header{
+      background-color:var(--bg);
+      color:#fff;
+      padding:20px; text-align:center; margin-bottom:20px;
+      border-bottom:1px solid var(--line);
+    }
+    header img{ width:65px; margin-right:10px; vertical-align:middle; }
+    header h1{ display:inline-block; font-size:24px; margin:0; }
+
+    .container{
+      padding:20px; max-width:900px; margin:0 auto;
+      background:var(--card); border-radius:10px; box-shadow:var(--shadow);
+      animation:slideIn 1s ease-in-out;
+      border:1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(6px);
+    }
+    p{ font-size:18px; color:var(--text); line-height:1.55; }
+    h2{ color:#fff; margin-top:20px; font-size:25px; position:relative; }
+    h2::after{
+      content:""; display:block; height:3px; width:84px; margin-top:8px;
+      background:linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius:999px;
+    }
+
+    .image-container{ text-align:center; margin:20px 0; }
+    .image-container img{
+      max-width:100%; height:auto; border-radius:10px;
+      transition:transform .3s ease, box-shadow .3s ease;
+      box-shadow:0 6px 16px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .image-container img:hover{ transform:scale(1.04); box-shadow:0 14px 28px rgba(0,0,0,.45); }
+    .caption{ margin-top:10px; font-size:14px; color:var(--muted); }
+
+    .fade-in{ animation:fadeIn 2s ease-in-out; }
+    @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+    @keyframes slideIn{ from{ transform:translateY(50px); opacity:0 } to{ transform:translateY(0); opacity:1 } }
+
+    /* ===== Выделение фразы (hover/тап подсказка) ===== */
+    .mark{
+      position:relative;
+      display:inline;
+      padding:0 .2em;
+      border-radius:8px;
+      cursor:help;
+      background:rgba(212,175,55,.08);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.22);
+      transition:filter .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .mark:hover{
+      filter:brightness(1.08);
+      background:rgba(212,175,55,.12);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.35);
+    }
+
+    /* Popover */
+    .term-popover{
+      position:fixed;
+      z-index:9999;
+      width:min(420px, calc(100vw - 28px));
+      background:rgba(10,18,30,.92);
+      border:1px solid rgba(212,175,55,.45);
+      box-shadow:0 18px 50px rgba(0,0,0,.55);
+      border-radius:12px;
+      padding:12px 12px 10px;
+      backdrop-filter: blur(10px);
+      display:none;
+      transform: translateY(6px);
+      opacity:0;
+      transition:opacity .14s ease, transform .14s ease;
+    }
+    .term-popover.show{
+      display:block;
+      opacity:1;
+      transform: translateY(0);
+    }
+    .term-popover .t-title{
+      font-weight:800;
+      color:#fff;
+      font-size:15px;
+      margin:0 0 6px 0;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .term-popover .t-badge{
+      font-size:12px;
+      color:var(--gold);
+      border:1px solid rgba(212,175,55,.35);
+      padding:2px 8px;
+      border-radius:999px;
+      background:rgba(212,175,55,.08);
+      white-space:nowrap;
+    }
+    .term-popover .t-desc{
+      margin:0;
+      font-size:14px;
+      line-height:1.35;
+      color:rgba(234,240,248,.92);
+    }
+    .term-popover .t-hint{
+      margin-top:8px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:8px;
+    }
+
+    /* ===== Мини-таймлайн ===== */
+    .mini-timeline{
+      margin-top:16px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.35);
+      box-shadow:0 10px 26px rgba(0,0,0,.25);
+    }
+    .mini-timeline .tl-row{
+      display:grid;
+      grid-template-columns: 110px 14px 1fr;
+      gap:12px;
+      align-items:start;
+      padding:8px 0;
+    }
+    .mini-timeline .tl-row + .tl-row{
+      border-top:1px solid rgba(255,255,255,.06);
+    }
+    .mini-timeline .tl-year{
+      font-weight:800;
+      color:#fff;
+      font-size:14px;
+      letter-spacing:.3px;
+      opacity:.95;
+    }
+    .mini-timeline .tl-dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      margin-top:3px;
+      background:var(--gold);
+      box-shadow:0 0 0 4px rgba(212,175,55,.14);
+      position:relative;
+    }
+    .mini-timeline .tl-dot::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:12px;
+      transform:translateX(-50%);
+      width:2px;
+      height:calc(100% + 12px);
+      background:linear-gradient(to bottom, rgba(212,175,55,.55), rgba(212,175,55,0));
+      opacity:.7;
+    }
+    .mini-timeline .tl-row:last-child .tl-dot::after{ display:none; }
+    .mini-timeline .tl-text{
+      color:rgba(234,240,248,.92);
+      font-size:14px;
+      line-height:1.35;
+    }
+    .mini-timeline .tl-text strong{ color:#fff; }
+    .mini-timeline .tl-note{
+      margin-top:10px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:10px;
+    }
+
+    /* ===== Практикум (выбор вариантов) ===== */
+    .check{
+      margin-top:14px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.28);
+    }
+    .prac-item{
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:12px;
+      background:rgba(15,27,43,.22);
+    }
+    .prac-q{ color:#fff; margin-bottom:10px; }
+    .prac-row{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .prac-select{
+      flex:1;
+      min-width:240px;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(10,18,30,.55);
+      color:var(--text);
+      outline:none;
+    }
+    .prac-select:focus{
+      border-color: rgba(212,175,55,.45);
+      box-shadow:0 0 0 4px rgba(212,175,55,.12);
+    }
+    .prac-badge{
+      min-width:52px;
+      text-align:center;
+      font-size:12px;
+      font-weight:800;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      color:rgba(234,240,248,.92);
+      user-select:none;
+      white-space:nowrap;
+    }
+    .prac-hint{
+      margin-top:8px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+    }
+    .prac-ok .prac-badge{
+      border-color: rgba(46, 213, 115, .45);
+      background: rgba(46, 213, 115, .12);
+    }
+    .prac-bad .prac-badge{
+      border-color: rgba(255, 71, 87, .45);
+      background: rgba(255, 71, 87, .12);
+    }
+    .prac-actions{
+      margin-top:12px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .prac-btn{
+      border:1px solid rgba(212,175,55,.35);
+      background:rgba(212,175,55,.10);
+      color:#fff;
+      padding:10px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+      transition:transform .12s ease, filter .12s ease, background .12s ease;
+    }
+    .prac-btn:hover{ filter:brightness(1.06); transform:translateY(-1px); }
+    .prac-btn.ghost{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.12);
+      color:rgba(234,240,248,.92);
+    }
+    .defs{
+      margin-top:12px;
+      padding-top:12px;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:rgba(234,240,248,.92);
+      font-size:14px;
+      line-height:1.45;
+    }
+    .defs b{ color:#fff; }
+
+    footer{
+      position:relative;
+      padding:14px 14px;
+      background-color:var(--bg);
+      color:#fff;
+      margin-top:20px;
+      border-top:1px solid var(--line);
+    }
+    .footer-inner{
+      max-width:900px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+    .footer-text{
+      text-align:center;
+      font-size:14px;
+      color:rgba(234,240,248,.92);
+    }
+
+    @media (max-width: 740px){
+      p{ font-size:17px; }
+      .mini-timeline .tl-row{ grid-template-columns: 92px 14px 1fr; }
+      .prac-select{ width:100%; min-width:unset; }
+      .prac-badge{ width:100%; }
+    }
+  
+
+    /* ===== Акцент на термины и определения ===== */
+    .key-points{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:10px;
+      margin:14px 0 4px;
+    }
+    .key-point{
+      padding:11px 12px;
+      border-radius:11px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(15,27,43,.25);
+      color:rgba(234,240,248,.94);
+      font-size:14px;
+      line-height:1.35;
+    }
+    .key-point b{ color:var(--gold); }
+    .glossary-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:12px;
+      margin-top:14px;
+    }
+    .glossary-card{
+      position:relative;
+      overflow:hidden;
+      padding:14px;
+      border-radius:12px;
+      border:1px solid rgba(212,175,55,.22);
+      background:rgba(15,27,43,.28);
+      box-shadow:0 8px 20px rgba(0,0,0,.18);
+      transition:transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .glossary-card:hover{
+      transform:translateY(-2px);
+      border-color:rgba(212,175,55,.42);
+      background:rgba(15,27,43,.42);
+    }
+    .glossary-card::before{
+      content:"";
+      position:absolute;
+      left:0; top:0; bottom:0;
+      width:3px;
+      background:linear-gradient(to bottom, var(--gold), rgba(212,175,55,.12));
+    }
+    .glossary-term{
+      margin:0 0 6px;
+      color:#fff;
+      font-size:16px;
+      font-weight:800;
+      letter-spacing:.15px;
+    }
+    .glossary-def{
+      margin:0;
+      color:rgba(234,240,248,.90);
+      font-size:14px;
+      line-height:1.42;
+    }
+    .cause-chain{
+      display:flex;
+      align-items:stretch;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+    .cause-step{
+      flex:1 1 150px;
+      padding:11px;
+      text-align:center;
+      border-radius:11px;
+      border:1px solid rgba(255,255,255,.09);
+      background:rgba(15,27,43,.30);
+      color:rgba(234,240,248,.94);
+      font-size:14px;
+      line-height:1.35;
+    }
+    .cause-arrow{
+      align-self:center;
+      color:var(--gold);
+      font-size:22px;
+      font-weight:800;
+    }
+    @media (max-width:740px){
+      .key-points, .glossary-grid{ grid-template-columns:1fr; }
+      .cause-arrow{ width:100%; text-align:center; transform:rotate(90deg); }
+    }
+</style>
+</head>
+<body>
+
+  <header>
+    <img src="./img/LOGO.png" alt="Логотип" title="Логотип">
+    <h1>Политическая обстановка в Дашти Кипчаке и Мавераннахре</h1>
+  </header>
+
+  <div class="container">
+
+    <section>
+      <h2>Введение в тему</h2>
+      <p>
+        Сегодня мы изучаем политическую обстановку в
+        <span class="mark" data-title="Дашти Кипчак" data-desc="Обширная степная территория, известная как Кипчакская степь; в XV веке её восточная часть была объединена Абулхайрханом.">Дашти Кипчаке</span>
+        и
+        <span class="mark" data-title="Мавераннахр" data-desc="Историческая область между Амударьёй и Сырдарьёй, один из главных центров государства Темуридов.">Мавераннахре</span>.
+        Мы увидим, как в XV веке усилился Абулхайрхан, почему ослабли Темуриды и как это открыло путь Шейбани-хану к завоеванию Мавераннахра.
+      </p>
+      <p>
+        Эта тема показывает важную историческую закономерность: когда внутри государства начинается борьба за власть, внешние силы быстро используют его слабость. Раздробленность, соперничество правителей и отсутствие единства стали главными причинами кризиса Мавераннахра.
+      </p>
+      <div class="key-points">
+        <div class="key-point"><b>Причина:</b> борьба за власть и соперничество наследников.</div>
+        <div class="key-point"><b>Процесс:</b> постепенное ослабление государства Темуридов.</div>
+        <div class="key-point"><b>Новая сила:</b> укрепление Абулхайрхана и Шейбанидов.</div>
+        <div class="key-point"><b>Последствие:</b> завоевание Мавераннахра Шейбани-ханом.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Абулхайрхан и объединение Восточного Дашти Кипчака</h2>
+      <p>
+        В Восточном Дашти Кипчаке важную роль сыграл
+        <span class="mark" data-title="Абулхайрхан" data-desc="Правитель из рода Шейбанидов, который в 1428 году был провозглашён ханом и объединил Восточный Дашти Кипчак.">Абулхайрхан</span>.
+        В 1428 году он захватил город
+        <span class="mark" data-title="Тура" data-desc="Город в Западной Сибири, первая столица государства Абулхайрхана.">Туру</span>,
+        сделал его столицей и объявил своё государство независимым от
+        <span class="mark" data-title="Золотая Орда" data-desc="Государство, возникшее после распада империи Чингисхана; Абулхайрхан объявил своё государство независимым от неё.">Золотой Орды</span>.
+      </p>
+      <p>
+        Он опирался на тюрко-монгольские племена, эмиров и военную знать. Происхождение Абулхайрхана связывало его с потомками
+        <span class="mark" data-title="Джучи-хан" data-desc="Старший сын Чингисхана, от потомков которого происходили многие правящие династии в степных государствах.">Джучи-хана</span>
+        и династической линией
+        <span class="mark" data-title="Шейбаниды" data-desc="Династия, происходившая от Шейбани, пятого сына Джучи-хана; позже её представители установили власть в Мавераннахре.">Шейбанидов</span>.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K1.png" alt="Абулхайрхан и его войско" title="Абулхайрхан и его войско">
+        <div class="caption">Абулхайрхан объединяет Восточный Дашти Кипчак</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Расширение государства Абулхайрхана</h2>
+      <p>
+        Абулхайрхан быстро расширял свои владения. В 1430 году он на короткое время захватил Хорезм, а в 1446 году подчинил города Сыгнак, Аккурган, Аркук и Узген.
+      </p>
+      <p>
+        После этих завоеваний столица была перенесена из Туры в
+        <span class="mark" data-title="Сыгнак" data-desc="Город в среднем течении Сырдарьи, который Абулхайрхан завоевал в 1446 году и сделал столицей своего государства.">Сыгнак</span>.
+        Государство Абулхайрхана приблизилось к владениям Темуридов, а политическое влияние степных правителей на Мавераннахр заметно усилилось.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K2.png" alt="Расширение владений Абулхайрхана" title="Расширение владений Абулхайрхана">
+        <div class="caption">Тура, Сыгнак и расширение владений Абулхайрхана</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Возникновение Казахского ханства</h2>
+      <p>
+        Усиление Абулхайрхана повлияло и на соседние территории. Гирей и Джанибек, спасаясь от его преследований, ушли в Могулистан. В Чуйской долине и Семиречье в 1465–1466 годах возникло
+        <span class="mark" data-title="Казахское ханство" data-desc="Государство, основанное в 1465–1466 годах Гиреем и Джанибеком после их ухода от власти Абулхайрхана.">Казахское ханство</span>.
+      </p>
+      <p>
+        Его появление показывает, что усиление одного правителя могло одновременно объединять одни земли и вызывать отделение других политических сил.
+      </p>
+    </section>
+
+    <section>
+      <h2>Кризис государства Темуридов</h2>
+      <p>
+        Тем временем государство
+        <span class="mark" data-title="Темуриды" data-desc="Династия потомков Амира Темура, правившая в Мавераннахре и Хорасане, но ослабленная внутренними распрями.">Темуридов</span>
+        переживало сложный период. После смерти правителей усиливались распри между наследниками. Абу Саид Мирза при поддержке Абулхайрхана захватил Самарканд, а позднее — Герат.
+      </p>
+      <p>
+        После 1469 года владения Темуридов фактически разделились на Мавераннахр и
+        <span class="mark" data-title="Хорасан" data-desc="Историческая область, важная часть владений Темуридов, центром которой был Герат.">Хорасан</span>.
+        В том же году трон Герата занял
+        <span class="mark" data-title="Хусейн Байкара" data-desc="Правитель Хорасана, занявший трон Герата в 1469 году.">Хусейн Байкара</span>.
+      </p>
+      <p>
+        Такое состояние называют
+        <span class="mark" data-title="Политическая раздробленность" data-desc="Состояние, при котором единое государство распадается на отдельные владения, а правители и беки борются друг с другом за власть.">политической раздробленностью</span>.
+        Она лишала Темуридов единого руководства и облегчала наступление внешних сил.
+      </p>
+    </section>
+
+    <section>
+      <h2>Бабур у власти в Фергане</h2>
+      <p>
+        В 1494 году после смерти Умаршейха Мирзы правителем Ферганы стал его двенадцатилетний сын
+        <span class="mark" data-title="Захириддин Мухаммад Бабур" data-desc="Потомок Темуридов, правитель Ферганы, поэт, историк, полководец и основатель династии Бабуридов в Индии.">Захириддин Мухаммад Бабур</span>.
+        Его главной целью было восстановить державу Амира Темура.
+      </p>
+      <p>
+        Однако против молодого правителя выступали беки, родственники и другие претенденты на власть. Политическая раздробленность мешала Бабуру объединить силы Темуридов.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K3.png" alt="Захириддин Мухаммад Бабур" title="Захириддин Мухаммад Бабур">
+        <div class="caption">Бабур — правитель Ферганы и претендент на Самарканд</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Борьба Бабура за Самарканд</h2>
+      <p>
+        Бабур несколько раз пытался овладеть Самаркандом. В 1497 году после семимесячной осады он занял город, но его войско было ослаблено голодом и холодом.
+      </p>
+      <p>
+        В это время в Андижане начался мятеж. Бабуру пришлось оставить Самарканд, и он вновь потерял важнейший политический центр Мавераннахра.
+      </p>
+      <p>
+        Позднее события своей жизни, походы, политику и общество Бабур описал в произведении
+        <span class="mark" data-title="«Бабур-наме»" data-desc="Историко-литературное произведение Бабура, в котором он описал события своей жизни, походы, политику и общество своего времени.">«Бабур-наме»</span>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Шейбани-хан против Бабура</h2>
+      <p>
+        Пока Темуриды сражались друг с другом,
+        <span class="mark" data-title="Шейбани-хан" data-desc="Представитель Шейбанидов, воспользовавшийся раздробленностью Темуридов и начавший завоевание Мавераннахра.">Шейбани-хан</span>
+        начал завоевание Мавераннахра.
+      </p>
+      <p>
+        В апреле 1501 года у села Сарипуль на берегу Зарафшана произошло
+        <span class="mark" data-title="Сарипульское сражение" data-desc="Битва 1501 года у села Сарипуль на берегу Зарафшана, где войско Бабура потерпело поражение от Шейбани-хана.">Сарипульское сражение</span>.
+        Войско Бабура потерпело поражение, а позиции Шейбанидов в регионе значительно укрепились.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K4.png" alt="Сражение Шейбани-хана и Бабура" title="Сражение Шейбани-хана и Бабура">
+        <div class="caption">Сарипульское сражение 1501 года</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Уход Бабура и новая политическая эпоха</h2>
+      <p>
+        В 1504 году Бабур был вынужден покинуть Мавераннахр и уйти в Афганистан, где захватил Кабул. Позднее он создал сильное государство в Индии и основал династию Бабуридов.
+      </p>
+      <p>
+        Итог темы ясен: политическая раздробленность Темуридов открыла путь новым силам. Абулхайрхан укрепил Восточный Дашти Кипчак, Шейбани-хан завоевал Мавераннахр, а Бабур перенёс свою борьбу сначала в Кабул, а затем в Индию.
+      </p>
+      <div class="cause-chain" aria-label="Причинно-следственная цепочка">
+        <div class="cause-step">Борьба наследников Темуридов</div>
+        <div class="cause-arrow">→</div>
+        <div class="cause-step">Политическая раздробленность</div>
+        <div class="cause-arrow">→</div>
+        <div class="cause-step">Ослабление Мавераннахра</div>
+        <div class="cause-arrow">→</div>
+        <div class="cause-step">Победа Шейбани-хана</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Таймлайн</h2>
+      <div class="mini-timeline" aria-label="Мини-таймлайн ключевых событий">
+        <div class="tl-row">
+          <div class="tl-year">1428 г.</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Абулхайрхан:</strong> захват Туры, провозглашение ханом и независимость от Золотой Орды.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1430 г.</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Хорезм:</strong> кратковременный захват Абулхайрханом.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1446 г.</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Сыгнак:</strong> завоевание городов у Сырдарьи и перенос столицы.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1465–1466</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Казахское ханство:</strong> основано Гиреем и Джанибеком.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1469 г.</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Темуриды:</strong> фактическое разделение владений на Мавераннахр и Хорасан.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1494 г.</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Бабур:</strong> в 12 лет становится правителем Ферганы.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1497 г.</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Самарканд:</strong> Бабур занимает город после семимесячной осады, но вскоре оставляет его.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1501 г.</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Сарипуль:</strong> поражение Бабура от войска Шейбани-хана.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1504 г.</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Кабул:</strong> Бабур покидает Мавераннахр и закрепляется в Афганистане.</div>
+        </div>
+        <div class="tl-note">Золотые выделения в тексте — ключевые термины, личности и события. Наведите курсор или нажмите на выделение.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Словарь терминов и определений</h2>
+      <p>Эти понятия составляют основу темы. Сначала прочитайте определения, затем закрепите их в практикуме.</p>
+      <div class="glossary-grid">
+        <article class="glossary-card"><h3 class="glossary-term">Дашти Кипчак</h3><p class="glossary-def">Обширная степная территория, известная как Кипчакская степь; в XV веке её восточная часть была объединена Абулхайрханом.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Мавераннахр</h3><p class="glossary-def">Историческая область между Амударьёй и Сырдарьёй, один из главных центров государства Темуридов.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Абулхайрхан</h3><p class="glossary-def">Правитель из рода Шейбанидов, провозглашённый ханом в 1428 году и объединивший Восточный Дашти Кипчак.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Шейбаниды</h3><p class="glossary-def">Династия, происходившая от Шейбани, пятого сына Джучи-хана; позже установила власть в Мавераннахре.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Джучи-хан</h3><p class="glossary-def">Старший сын Чингисхана, от потомков которого происходили многие правящие династии степных государств.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Золотая Орда</h3><p class="glossary-def">Государство, возникшее после распада империи Чингисхана; государство Абулхайрхана стало независимым от неё.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Тура</h3><p class="glossary-def">Город в Западной Сибири, первая столица государства Абулхайрхана.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Сыгнак</h3><p class="glossary-def">Город в среднем течении Сырдарьи, завоёванный Абулхайрханом в 1446 году и ставший новой столицей.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Казахское ханство</h3><p class="glossary-def">Государство, основанное в 1465–1466 годах Гиреем и Джанибеком после их ухода от Абулхайрхана.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Темуриды</h3><p class="glossary-def">Династия потомков Амира Темура, правившая в Мавераннахре и Хорасане и ослабленная внутренними распрями.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Хорасан</h3><p class="glossary-def">Историческая область и важная часть владений Темуридов, политическим центром которой был Герат.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Хусейн Байкара</h3><p class="glossary-def">Правитель Хорасана, занявший трон Герата в 1469 году.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Захириддин Мухаммад Бабур</h3><p class="glossary-def">Потомок Темуридов, правитель Ферганы, поэт, историк, полководец и основатель династии Бабуридов в Индии.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Шейбани-хан</h3><p class="glossary-def">Представитель Шейбанидов, воспользовавшийся раздробленностью Темуридов и завоевавший Мавераннахр.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Сарипульское сражение</h3><p class="glossary-def">Битва апреля 1501 года у села Сарипуль, в которой войско Бабура потерпело поражение от Шейбани-хана.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Политическая раздробленность</h3><p class="glossary-def">Состояние, при котором единое государство распадается на отдельные владения, а правители борются за власть.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">«Бабур-наме»</h3><p class="glossary-def">Историко-литературное произведение Бабура о его жизни, походах, политике и обществе своего времени.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Гирей и Джанибек</h3><p class="glossary-def">Султаны, ушедшие в Могулистан и ставшие основателями Казахского ханства.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Проверьте знание терминов</h2>
+
+      <div class="check" id="practice">
+        <p style="margin:0; color:rgba(234,240,248,.92)">
+          Подберите к каждому понятию правильное определение и нажмите «Проверить».
+        </p>
+
+        <div class="prac-grid" style="margin-top:12px; display:grid; gap:10px;">
+          <div class="prac-item" data-id="dashti"><div class="prac-q"><b>Дашти Кипчак</b> — …</div><div class="prac-row"><select class="prac-select" data-key="dashti"><option value="">— выбери вариант —</option></select><span class="prac-badge" aria-live="polite"></span></div><div class="prac-hint">Подсказка: это территория, а не династия.</div></div>
+          <div class="prac-item" data-id="mav"><div class="prac-q"><b>Мавераннахр</b> — …</div><div class="prac-row"><select class="prac-select" data-key="mav"><option value="">— выбери вариант —</option></select><span class="prac-badge" aria-live="polite"></span></div><div class="prac-hint">Подсказка: область между двумя крупными реками.</div></div>
+          <div class="prac-item" data-id="abul"><div class="prac-q"><b>Абулхайрхан</b> — …</div><div class="prac-row"><select class="prac-select" data-key="abul"><option value="">— выбери вариант —</option></select><span class="prac-badge" aria-live="polite"></span></div><div class="prac-hint">Подсказка: кто объединил Восточный Дашти Кипчак?</div></div>
+          <div class="prac-item" data-id="sygnak"><div class="prac-q"><b>Сыгнак</b> — …</div><div class="prac-row"><select class="prac-select" data-key="sygnak"><option value="">— выбери вариант —</option></select><span class="prac-badge" aria-live="polite"></span></div><div class="prac-hint">Подсказка: город и новая столица.</div></div>
+          <div class="prac-item" data-id="kazakh"><div class="prac-q"><b>Казахское ханство</b> — …</div><div class="prac-row"><select class="prac-select" data-key="kazakh"><option value="">— выбери вариант —</option></select><span class="prac-badge" aria-live="polite"></span></div><div class="prac-hint">Подсказка: Гирей, Джанибек и 1465–1466 годы.</div></div>
+          <div class="prac-item" data-id="babur"><div class="prac-q"><b>Захириддин Мухаммад Бабур</b> — …</div><div class="prac-row"><select class="prac-select" data-key="babur"><option value="">— выбери вариант —</option></select><span class="prac-badge" aria-live="polite"></span></div><div class="prac-hint">Подсказка: Фергана, Самарканд, Кабул и Индия.</div></div>
+          <div class="prac-item" data-id="shaybani"><div class="prac-q"><b>Шейбани-хан</b> — …</div><div class="prac-row"><select class="prac-select" data-key="shaybani"><option value="">— выбери вариант —</option></select><span class="prac-badge" aria-live="polite"></span></div><div class="prac-hint">Подсказка: воспользовался ослаблением Темуридов.</div></div>
+          <div class="prac-item" data-id="fragment"><div class="prac-q"><b>Политическая раздробленность</b> — …</div><div class="prac-row"><select class="prac-select" data-key="fragment"><option value="">— выбери вариант —</option></select><span class="prac-badge" aria-live="polite"></span></div><div class="prac-hint">Подсказка: единое государство теряет единство.</div></div>
+          <div class="prac-item" data-id="saripul"><div class="prac-q"><b>Сарипульское сражение</b> — …</div><div class="prac-row"><select class="prac-select" data-key="saripul"><option value="">— выбери вариант —</option></select><span class="prac-badge" aria-live="polite"></span></div><div class="prac-hint">Подсказка: апрель 1501 года.</div></div>
+          <div class="prac-item" data-id="baburname"><div class="prac-q"><b>«Бабур-наме»</b> — …</div><div class="prac-row"><select class="prac-select" data-key="baburname"><option value="">— выбери вариант —</option></select><span class="prac-badge" aria-live="polite"></span></div><div class="prac-hint">Подсказка: историко-литературный источник.</div></div>
+        </div>
+
+        <div class="prac-actions">
+          <button class="prac-btn" id="btnCheck" type="button">✅ Проверить</button>
+          <button class="prac-btn ghost" id="btnShow" type="button">👀 Показать правильные</button>
+          <button class="prac-btn ghost" id="btnReset" type="button">♻️ Сбросить</button>
+          <span class="prac-score" id="pracScore" style="margin-left:auto; color:rgba(234,240,248,.9);"></span>
+        </div>
+
+        <div class="defs">
+          <div><b>Запомните связь:</b> раздробленность Темуридов → ослабление Мавераннахра → успех Шейбани-хана.</div>
+          <div><b>Не путайте:</b> Тура была первой столицей Абулхайрхана, а Сыгнак стал столицей после завоеваний 1446 года.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="term-popover" id="termPopover" role="dialog" aria-hidden="true">
+    <div class="t-title">
+      <span id="tpTitle">Важно</span>
+      <span class="t-badge" id="tpBadge">Термин и определение</span>
+    </div>
+    <p class="t-desc" id="tpDesc"></p>
+    <div class="t-hint" id="tpHint">Наведите на выделение. На телефоне нажмите на него.</div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-text">
+        &copy; 2026 Leader IT — Политическая обстановка в Дашти Кипчаке и Мавераннахре
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+    /* ===== POPUP подсказок для .mark ===== */
+    (function(){
+      const pop = document.getElementById('termPopover');
+      const tpTitle = document.getElementById('tpTitle');
+      const tpDesc  = document.getElementById('tpDesc');
+      const tpBadge = document.getElementById('tpBadge');
+
+      let hideTimer = null;
+      let lockedByTap = false;
+
+      function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+      function placePopoverNear(el){
+        const r = el.getBoundingClientRect();
+        const pad = 10;
+        const desiredX = r.left + Math.min(r.width, 140) + 10;
+        const desiredY = r.top + r.height + 10;
+        pop.style.left = clamp(desiredX, pad, window.innerWidth - pop.offsetWidth - pad) + 'px';
+        pop.style.top  = clamp(desiredY, pad, window.innerHeight - pop.offsetHeight - pad) + 'px';
+      }
+
+      function showFor(el){
+        if (!el) return;
+        tpTitle.textContent = el.getAttribute('data-title') || 'Важно';
+        tpBadge.textContent = 'Термин и определение';
+        tpDesc.textContent  = el.getAttribute('data-desc') || 'Определение не указано.';
+        pop.style.display = 'block';
+        placePopoverNear(el);
+        pop.classList.add('show');
+        pop.setAttribute('aria-hidden', 'false');
+      }
+
+      function hide(){
+        pop.classList.remove('show');
+        pop.setAttribute('aria-hidden', 'true');
+        setTimeout(() => {
+          if (!pop.classList.contains('show')) pop.style.display = 'none';
+        }, 140);
+      }
+
+      function scheduleHide(){
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          if (!lockedByTap) hide();
+        }, 120);
+      }
+
+      document.querySelectorAll('.mark').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          lockedByTap = false;
+          clearTimeout(hideTimer);
+          showFor(el);
+        });
+        el.addEventListener('mouseleave', () => scheduleHide());
+      });
+
+      pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+      pop.addEventListener('mouseleave', () => scheduleHide());
+
+      document.addEventListener('touchstart', (e) => {
+        const t = e.target.closest && e.target.closest('.mark');
+        if (t){
+          if (pop.classList.contains('show')) {
+            lockedByTap = false;
+            hide();
+          } else {
+            lockedByTap = true;
+            showFor(t);
+          }
+        } else {
+          lockedByTap = false;
+          hide();
+        }
+      }, {passive:true});
+
+      window.addEventListener('scroll', () => { lockedByTap = false; hide(); }, {passive:true});
+      window.addEventListener('resize', () => { lockedByTap = false; hide(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape'){ lockedByTap = false; hide(); }
+      });
+    })();
+
+
+    /* ===== Практикум: ТЕРМИНЫ И ОПРЕДЕЛЕНИЯ ===== */
+    (function(){
+      const LS_KEY = 'practice:dashti_maverannahr:terms:v1';
+
+      const CORRECT = {
+        dashti: 'dashti_a',
+        mav: 'mav_a',
+        abul: 'abul_a',
+        sygnak: 'sygnak_a',
+        kazakh: 'kazakh_a',
+        babur: 'babur_a',
+        shaybani: 'shaybani_a',
+        fragment: 'fragment_a',
+        saripul: 'saripul_a',
+        baburname: 'baburname_a'
+      };
+
+      const OPTIONS = {
+        dashti: [
+          { id:'dashti_a', text:'обширная Кипчакская степь, восточную часть которой объединил Абулхайрхан' },
+          { id:'dashti_b', text:'область между Амударьёй и Сырдарьёй' },
+          { id:'dashti_c', text:'город в среднем течении Сырдарьи' },
+          { id:'dashti_d', text:'историко-литературное произведение Бабура' }
+        ],
+        mav: [
+          { id:'mav_a', text:'историческая область между Амударьёй и Сырдарьёй' },
+          { id:'mav_b', text:'степная территория Западной Сибири' },
+          { id:'mav_c', text:'государство, основанное Гиреем и Джанибеком' },
+          { id:'mav_d', text:'первая столица Абулхайрхана' }
+        ],
+        abul: [
+          { id:'abul_a', text:'хан, объединивший Восточный Дашти Кипчак и захвативший Туру в 1428 году' },
+          { id:'abul_b', text:'темуридский правитель Ферганы, ставший ханом в 1494 году' },
+          { id:'abul_c', text:'правитель Хорасана, занявший Герат в 1469 году' },
+          { id:'abul_d', text:'основатель государства Бабуридов в Индии' }
+        ],
+        sygnak: [
+          { id:'sygnak_a', text:'город у Сырдарьи, ставший столицей Абулхайрхана после завоеваний 1446 года' },
+          { id:'sygnak_b', text:'первая столица государства Абулхайрхана в Западной Сибири' },
+          { id:'sygnak_c', text:'село, где в 1501 году победил Бабур' },
+          { id:'sygnak_d', text:'главный город Хорасана' }
+        ],
+        kazakh: [
+          { id:'kazakh_a', text:'государство, основанное Гиреем и Джанибеком в 1465–1466 годах' },
+          { id:'kazakh_b', text:'династия потомков Амира Темура' },
+          { id:'kazakh_c', text:'государство, созданное Бабуром в Кабуле' },
+          { id:'kazakh_d', text:'объединение городов Хорасана вокруг Герата' }
+        ],
+        babur: [
+          { id:'babur_a', text:'темурид, правитель Ферганы, автор «Бабур-наме» и основатель династии в Индии' },
+          { id:'babur_b', text:'шейбанидский хан, объединивший Восточный Дашти Кипчак в 1428 году' },
+          { id:'babur_c', text:'основатель Казахского ханства' },
+          { id:'babur_d', text:'правитель Хорасана с центром в Герате' }
+        ],
+        shaybani: [
+          { id:'shaybani_a', text:'правитель, использовавший раздробленность Темуридов и начавший завоевание Мавераннахра' },
+          { id:'shaybani_b', text:'темуридский правитель, занявший Самарканд после семимесячной осады' },
+          { id:'shaybani_c', text:'старший сын Чингисхана' },
+          { id:'shaybani_d', text:'основатель Казахского ханства, ушедший в Могулистан' }
+        ],
+        fragment: [
+          { id:'fragment_a', text:'распад единого государства на отдельные владения и борьба правителей за власть' },
+          { id:'fragment_b', text:'объединение степных племён под властью одного хана' },
+          { id:'fragment_c', text:'перенос столицы из одного города в другой' },
+          { id:'fragment_d', text:'временный союз двух государств против общего врага' }
+        ],
+        saripul: [
+          { id:'saripul_a', text:'битва апреля 1501 года, где Бабур потерпел поражение от Шейбани-хана' },
+          { id:'saripul_b', text:'осада Самарканда Бабуром в 1497 году' },
+          { id:'saripul_c', text:'сражение Абулхайрхана за Хорезм в 1430 году' },
+          { id:'saripul_d', text:'битва за Герат между наследниками Темуридов' }
+        ],
+        baburname: [
+          { id:'baburname_a', text:'историко-литературное произведение Бабура о его жизни, походах и обществе' },
+          { id:'baburname_b', text:'летопись Абулхайрхана о завоевании Сыгнака' },
+          { id:'baburname_c', text:'свод законов Казахского ханства' },
+          { id:'baburname_d', text:'договор Шейбани-хана с Темуридами' }
+        ]
+      };
+
+      const wrap = document.getElementById('practice');
+      if (!wrap) return;
+
+      const selects = Array.from(wrap.querySelectorAll('.prac-select'));
+      const scoreEl = document.getElementById('pracScore');
+      const btnCheck = document.getElementById('btnCheck');
+      const btnShow  = document.getElementById('btnShow');
+      const btnReset = document.getElementById('btnReset');
+
+      function shuffle(arr){
+        const a = arr.slice();
+        for (let i=a.length-1; i>0; i--){
+          const j = Math.floor(Math.random()*(i+1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function buildOptions(){
+        selects.forEach(sel => {
+          const key = sel.dataset.key;
+          const list = shuffle(OPTIONS[key] || []);
+          sel.querySelectorAll('option:not(:first-child)').forEach(o => o.remove());
+          list.forEach(opt => {
+            const o = document.createElement('option');
+            o.value = opt.id;
+            o.textContent = opt.text;
+            sel.appendChild(o);
+          });
+        });
+      }
+
+      function setState(itemEl, state, badgeText){
+        itemEl.classList.remove('prac-ok','prac-bad');
+        if (state === 'ok') itemEl.classList.add('prac-ok');
+        if (state === 'bad') itemEl.classList.add('prac-bad');
+        const badge = itemEl.querySelector('.prac-badge');
+        if (badge) badge.textContent = badgeText || '';
+      }
+
+      function load(){
+        try{
+          const raw = localStorage.getItem(LS_KEY);
+          if(!raw) return;
+          const data = JSON.parse(raw);
+          selects.forEach(sel => {
+            const key = sel.dataset.key;
+            if (data[key]) sel.value = data[key];
+          });
+        }catch(e){}
+      }
+
+      function save(){
+        const data = {};
+        selects.forEach(sel => data[sel.dataset.key] = sel.value || '');
+        try{ localStorage.setItem(LS_KEY, JSON.stringify(data)); }catch(e){}
+      }
+
+      function checkAll(){
+        let okCount = 0;
+        selects.forEach(sel => {
+          const item = sel.closest('.prac-item');
+          const key = sel.dataset.key;
+          const val = sel.value;
+
+          if (!val){
+            setState(item, 'bad', '❗ выбери');
+            return;
+          }
+
+          if (val === CORRECT[key]){
+            okCount++;
+            setState(item, 'ok', '✅ верно');
+          } else {
+            setState(item, 'bad', '❌ нет');
+          }
+        });
+        scoreEl.textContent = `Результат: ${okCount} / ${selects.length}`;
+        save();
+      }
+
+      function showCorrect(){
+        selects.forEach(sel => {
+          const key = sel.dataset.key;
+          sel.value = CORRECT[key];
+        });
+        checkAll();
+      }
+
+      function resetAll(){
+        selects.forEach(sel => sel.value = '');
+        wrap.querySelectorAll('.prac-item').forEach(item => setState(item, '', ''));
+        scoreEl.textContent = '';
+        try{ localStorage.removeItem(LS_KEY); }catch(e){}
+        buildOptions();
+      }
+
+      btnCheck.addEventListener('click', checkAll);
+      btnShow.addEventListener('click', showCorrect);
+      btnReset.addEventListener('click', resetAll);
+      selects.forEach(sel => sel.addEventListener('change', save));
+
+      buildOptions();
+      load();
+    })();
+
+  </script>
+</body>
+</html>
